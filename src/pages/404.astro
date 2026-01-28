@@ -1,0 +1,19 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const title = 'Not found';
+---
+<MainLayout title={title} description="Page not found.">
+  <section class="section">
+    <div class="container">
+      <div class="card" style="padding:22px;">
+        <h1 style="font-size:32px;">404</h1>
+        <p style="padding-top:12px; max-width: 70ch;">This page doesn’t exist. If you followed a link here, it’s probably a broken route.</p>
+        <div style="padding-top:16px;">
+          <a class="btn primary" href="/">Go home</a>
+          <a class="btn" href="/docs/">Docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

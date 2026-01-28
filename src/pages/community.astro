@@ -1,0 +1,62 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { SITE } from '../config/site';
+
+const title = 'Community';
+---
+<MainLayout
+  title={title}
+  description="Zypher community: contribution philosophy, open-source values, and links to GitHub and Codeberg."
+>
+  <section class="section">
+    <div class="container">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="kicker">
+          <span class="badge">community</span>
+          <span>Build in public. Review in public. Ship with care.</span>
+        </div>
+
+        <h1>Community</h1>
+        <p style="font-size:18px; max-width: 86ch;">
+          Zypher is designed to be read and contributed to. If you care about explicit design, auditable internals, and performance
+          that stays predictable as the codebase grows, you’ll feel at home here.
+        </p>
+
+        <div class="grid cols-3" style="padding-top: 12px;">
+          <div class="card" style="padding:18px;">
+            <h2 style="font-size:20px;">Contribution philosophy</h2>
+            <p class="small" style="padding-top:10px;">Small PRs, clear intent, and decisions recorded where future maintainers will find them.</p>
+            <div class="hr"></div>
+            <p class="small">When Zypher gains a feature, it should also gain tests, docs intent, and a predictable maintenance cost.</p>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h2 style="font-size:20px;">Open-source values</h2>
+            <p class="small" style="padding-top:10px;">Respect users’ time. Prefer clarity over cleverness. Optimize for longevity.</p>
+            <div class="hr"></div>
+            <p class="small">Zypher aims to be a framework you can audit, fork, and evolve—without needing permission or folklore.</p>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h2 style="font-size:20px;">Where to participate</h2>
+            <p class="small" style="padding-top:10px;">Code, issues, discussions, design notes, benchmarks, and docs contributions are all welcome.</p>
+            <div class="hr"></div>
+            <div class="btns">
+              <a class="btn primary" href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+              <a class="btn" href={SITE.codebergUrl} target="_blank" rel="noreferrer">Codeberg</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 22px;">
+          <h2>How you can help right now</h2>
+          <div class="small" style="padding-top: 12px; color:var(--muted); display:grid; gap:10px;">
+            <div><span class="badge">API review</span> Propose an explicit, minimal surface area for routing, middleware, and response building.</div>
+            <div><span class="badge">Benchmarks</span> Add repeatable perf tests that measure tail latency and memory behavior.</div>
+            <div><span class="badge">Docs scaffolding</span> Turn design notes into examples that teach, not just reference.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

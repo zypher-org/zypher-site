@@ -1,0 +1,115 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+
+const title = 'Docs';
+
+const sections = [
+  {
+    label: 'Overview',
+    items: [
+      { id: 'introduction', label: 'Introduction', status: 'Coming soon' },
+      { id: 'quick-start', label: 'Quick start', status: 'Coming soon' },
+      { id: 'project-structure', label: 'Project structure', status: 'Coming soon' }
+    ]
+  },
+  {
+    label: 'Core concepts',
+    items: [
+      { id: 'routing', label: 'Routing', status: 'Coming soon' },
+      { id: 'handlers-context', label: 'Handlers & context', status: 'Coming soon' },
+      { id: 'middleware', label: 'Middleware', status: 'Coming soon' },
+      { id: 'requests-responses', label: 'Requests & responses', status: 'Coming soon' }
+    ]
+  },
+  {
+    label: 'Web building blocks',
+    items: [
+      { id: 'templates', label: 'Templates', status: 'Coming soon' },
+      { id: 'static-files', label: 'Static files', status: 'Coming soon' },
+      { id: 'sessions', label: 'Sessions', status: 'Coming soon' },
+      { id: 'validation', label: 'Validation', status: 'Coming soon' }
+    ]
+  },
+  {
+    label: 'Operational concerns',
+    items: [
+      { id: 'configuration', label: 'Configuration', status: 'Coming soon' },
+      { id: 'logging', label: 'Logging', status: 'Coming soon' },
+      { id: 'testing', label: 'Testing', status: 'Coming soon' },
+      { id: 'security', label: 'Security', status: 'Coming soon' },
+      { id: 'deployment', label: 'Deployment', status: 'Coming soon' }
+    ]
+  }
+];
+
+const flat = sections.flatMap((s) => s.items);
+---
+<MainLayout
+  title={title}
+  description="Zypher documentation: routing, middleware, templates, and operational guidance. Documentation is under active development."
+>
+  <section class="section">
+    <div class="container">
+      <div class="card" style="padding:20px;">
+        <div class="kicker">
+          <span class="badge">docs</span>
+          <span>Documentation is under active development</span>
+        </div>
+        <h1 style="padding-top:14px;">Documentation</h1>
+        <p style="padding-top:12px; max-width: 90ch;">
+          Zypher’s docs will prioritize explicit examples, predictable behavior, and contributor-friendly internals.
+          This page is a static-first docs shell with a real navigation structure and topic placeholders.
+        </p>
+      </div>
+
+      <div class="docs-shell" style="padding-top:18px;">
+        <aside class="docs-sidebar card" style="padding:18px;">
+          <div style="font-weight:800; letter-spacing:-.02em;">On this page</div>
+          <div class="small" style="color:var(--muted); padding-top:6px;">Sections will become pages as Zypher stabilizes.</div>
+
+          <div class="hr"></div>
+
+          <nav aria-label="Docs navigation" style="display:grid; gap:14px;">
+            {sections.map((s) => (
+              <div style="display:grid; gap:10px;">
+                <div style="font-weight:750; color: rgba(233,238,248,.9);">{s.label}</div>
+                <div style="display:grid; gap:8px;">
+                  {s.items.map((i) => (
+                    <a class="docs-link" href={`#${i.id}`} style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid var(--border); border-radius:14px; background: rgba(16,21,35,.45); text-decoration:none;">
+                      <span class="small" style="color: rgba(233,238,248,.86);">{i.label}</span>
+                      <span class="badge">{i.status}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </nav>
+        </aside>
+
+        <article class="card" style="padding:18px;">
+          <h2>Getting started (structure)</h2>
+          <p class="small" style="padding-top:10px; max-width: 90ch;">
+            These sections are intentionally scoped. Zypher will document not just what to do, but why the API is shaped that way—so you can
+            extend it confidently and review changes with real mechanical sympathy.
+          </p>
+
+          <div class="hr"></div>
+
+          <div style="display:grid; gap:14px;">
+            {flat.map((i) => (
+              <section id={i.id} class="card" style="padding:16px; background: rgba(15,19,32,.55); box-shadow:none;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                  <h3 style="font-size:18px;">{i.label}</h3>
+                  <span class="badge">{i.status}</span>
+                </div>
+                <p class="small" style="padding-top:10px;">
+                  This section is reserved for clear, copy-pastable examples and notes that explain Zypher’s design decisions.
+                </p>
+              </section>
+            ))}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</MainLayout>

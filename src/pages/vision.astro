@@ -1,0 +1,89 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const title = 'Vision';
+---
+<MainLayout
+  title={title}
+  description="Zypher’s philosophy: explicit APIs, long-term maintainability, and learning-friendly internals. A framework built for engineers who value clarity over cleverness."
+>
+  <section class="section">
+    <div class="container">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="kicker">
+          <span class="badge">philosophy</span>
+          <span>Clarity, constraints, and ownership</span>
+        </div>
+        <h1>Vision</h1>
+        <p style="font-size:18px; max-width: 80ch;">
+          Zypher is built for engineers who want a framework they can reason about. The goal is not to hide complexity—it’s to
+          structure it so you can see it, test it, and evolve it without surprises.
+        </p>
+
+        <div class="grid cols-3" style="padding-top: 12px;">
+          <div class="card" style="padding:18px;">
+            <h2 style="font-size:20px;">Explicit APIs</h2>
+            <p class="small" style="padding-top:10px;">Configuration is code. Defaults are conservative. Behavior is visible at the call site.</p>
+            <div class="hr"></div>
+            <p class="small">When something happens, it should be traceable: where it was registered, how it was composed, and what it can touch.</p>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h2 style="font-size:20px;">Long-term maintainability</h2>
+            <p class="small" style="padding-top:10px;">Zypher values stable mental models over short-term convenience.</p>
+            <div class="hr"></div>
+            <p class="small">Interfaces should survive large codebases, multiple contributors, and years of iteration without becoming opaque.</p>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h2 style="font-size:20px;">Learning-friendly internals</h2>
+            <p class="small" style="padding-top:10px;">The framework is also a reference implementation of a modern web stack in Zig.</p>
+            <div class="hr"></div>
+            <p class="small">Contributors should be able to navigate the codebase without hero knowledge or hidden mechanisms.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="card" style="padding: 22px;">
+        <h2>Comparisons</h2>
+        <p class="small" style="padding-top:10px; max-width: 84ch;">
+          Zypher takes inspiration from proven frameworks, but optimizes for a different set of constraints: explicitness, auditability,
+          and high-performance execution.
+        </p>
+
+        <div class="hr"></div>
+
+        <div class="grid cols-2">
+          <div class="card" style="padding:18px; background: rgba(15,19,32,.6); box-shadow:none;">
+            <h3 style="font-size:18px;">Zypher vs Django</h3>
+            <p class="small" style="padding-top:10px;">Django emphasizes batteries-included productivity. Zypher emphasizes explicit composition and a lower-level performance envelope.</p>
+            <div class="hr"></div>
+            <div class="small" style="display:grid; gap:10px;">
+              <div><span class="badge">Zypher</span> Clear lifetimes, explicit middleware, and predictable performance costs.</div>
+              <div><span class="badge">Django</span> Mature ecosystem and strong conventions that optimize for speed of development.</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px; background: rgba(15,19,32,.6); box-shadow:none;">
+            <h3 style="font-size:18px;">Zypher vs Node frameworks</h3>
+            <p class="small" style="padding-top:10px;">Node frameworks are excellent for iteration speed, but often trade explicitness and predictable resource usage for convenience.</p>
+            <div class="hr"></div>
+            <div class="small" style="display:grid; gap:10px;">
+              <div><span class="badge">Zypher</span> Build-time clarity, lower runtime overhead, and fewer moving parts in production.</div>
+              <div><span class="badge">Node</span> Huge package ecosystem and strong tooling, with more runtime dynamics.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top: 16px;">
+          <a class="btn primary" href="/docs/">Explore docs</a>
+          <a class="btn" href="/community/">Contribute</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

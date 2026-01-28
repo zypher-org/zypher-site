@@ -1,0 +1,90 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { SITE } from '../config/site';
+
+const title = 'Home';
+---
+<MainLayout
+  title={title}
+  description="Zypher is an open-source web framework written in Zig, designed for engineers who want explicit APIs, predictable performance, and learning-friendly internals."
+>
+  <section class="section">
+    <div class="container">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="kicker">
+          <span class="badge">open-source</span>
+          <span>Framework core in Zig</span>
+        </div>
+
+        <h1>Zypher — A Web Framework Built for Control, Performance, and Clarity.</h1>
+        <p style="font-size:18px; max-width: 70ch;">
+          Inspired by Django. Powered by Zig. Designed for engineers who want to understand their stack.
+        </p>
+
+        <div class="btns" style="padding-top:6px;">
+          <a class="btn primary" href={SITE.docsPath}>Get Started</a>
+          <a class="btn" href={SITE.githubUrl} target="_blank" rel="noreferrer">View on GitHub</a>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="grid cols-4">
+          <div class="card" style="padding:18px;">
+            <div style="font-weight:750;">Fast & predictable</div>
+            <p class="small" style="padding-top:8px;">Performance is a design constraint. Zypher favors fixed costs, clear lifetimes, and explicit behavior.</p>
+          </div>
+          <div class="card" style="padding:18px;">
+            <div style="font-weight:750;">Explicit over magic</div>
+            <p class="small" style="padding-top:8px;">Routing, middleware, templates, and state are visible in code. Less guessing, more control.</p>
+          </div>
+          <div class="card" style="padding:18px;">
+            <div style="font-weight:750;">Built with Zig</div>
+            <p class="small" style="padding-top:8px;">Zig’s approach to memory and compile-time capabilities enables a framework that’s small, sharp, and auditable.</p>
+          </div>
+          <div class="card" style="padding:18px;">
+            <div style="font-weight:750;">Modular architecture</div>
+            <p class="small" style="padding-top:8px;">Bring what you need. Leave what you don’t. Zypher is designed to be extended without hiding the internals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="card" style="padding: 22px;">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h2>Readable by default</h2>
+            <p class="small" style="max-width: 72ch;">Zypher is built to be learned. The public API stays explicit, and the internals stay approachable for contributors.</p>
+          </div>
+          <span class="badge">Zig-style pseudocode</span>
+        </div>
+
+        <div style="padding-top:16px;">
+          <pre class="code"><code>{`const zy = @import("zypher");
+
+pub fn main() !void {
+  var app = zy.App.init(.{ .allocator = zy.heap.page_allocator });
+
+  app.middleware(zy.middleware.requestId());
+  app.middleware(zy.middleware.logger(.{ .format = .common }));
+
+  app.get("/", struct {
+    pub fn handler(ctx: *zy.Context) !void {
+      try ctx.text(200, "Zypher says hello.");
+    }
+  }.handler);
+
+  try app.listen(.{ .port = 8080, .host = "0.0.0.0" });
+`}</code></pre>
+        </div>
+
+        <div style="padding-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" href="/vision/">Read the vision</a>
+          <a class="btn" href="/community/">Join the community</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

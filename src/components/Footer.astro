@@ -1,0 +1,21 @@
+---
+import { SITE } from '../config/site';
+---
+<footer style="border-top:1px solid var(--border); padding: 34px 0;">
+  <div class="container" style="display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap;">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="font-weight:800; letter-spacing:-.02em;">{SITE.name}</div>
+      <div class="small" style="color:var(--muted); max-width: 56ch;">{SITE.description}</div>
+    </div>
+
+    <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
+      <a href={SITE.githubUrl} target="_blank" rel="noreferrer" class="btn">GitHub</a>
+      <a href={SITE.codebergUrl} target="_blank" rel="noreferrer" class="btn">Codeberg</a>
+      <a href={SITE.docsPath} class="btn">Docs</a>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 18px;">
+    <div class="small" style="color:rgba(233,238,248,.55);">© {new Date().getFullYear()} {SITE.name}. Built with Astro. Fully static.</div>
+  </div>
+</footer>

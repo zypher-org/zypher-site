@@ -1,0 +1,35 @@
+---
+import { SITE } from '../config/site';
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/vision/', label: 'Vision' },
+  { href: '/docs/', label: 'Docs' },
+  { href: '/community/', label: 'Community' }
+];
+
+const { pathname } = Astro.url;
+const isActive = (href: string) => pathname === href;
+---
+<header style="border-bottom:1px solid var(--border); background: rgba(11,13,18,.75); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 30;">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px; gap:16px;">
+    <a href="/" aria-label={`${SITE.name} home`} style="display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em;">
+      <span aria-hidden="true" style="display:inline-flex; width:12px; height:12px; border-radius:999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 5px rgba(124,92,255,.12);"></span>
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav aria-label="Primary" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:flex-end;">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          style={`font-size:14px; color:${isActive(item.href) ? 'var(--text)' : 'var(--muted)'}; text-decoration:none; padding:8px 10px; border-radius:12px; border:1px solid ${isActive(item.href) ? 'rgba(233,238,248,.18)' : 'transparent'}; background:${isActive(item.href) ? 'rgba(16,21,35,.55)' : 'transparent'};`}
+        >
+          {item.label}
+        </a>
+      ))}
+
+      <a class="btn" href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
