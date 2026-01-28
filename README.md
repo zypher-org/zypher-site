@@ -25,15 +25,3 @@ npm run build
 The static site is generated into:
 
 - `dist/`
-
-## Deploy to Cloudflare Pages
-
-- **Build command**: `npm run build`
-- **Output directory**: `dist`
-- **Node version**: any modern LTS (Cloudflare defaults are fine)
-
-There are no server-side dependencies and no runtime adapter required.
-
-## Links
-
-Update repository links in `src/config/site.ts`.
